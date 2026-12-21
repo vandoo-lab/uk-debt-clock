@@ -89,13 +89,13 @@ PESA_2025_26 = {
 
 # ONS Public sector finances, September 2026: financial year to date vs OBR March 2026 profile, £bn
 YTD_VS_OBR = {
-    "label": "April to September 2026",
-    "months": 6,
-    "borrowing": 97.8,
-    "obrProfile": 91.8,
-    "benefitsOvershoot": 2.5,   # net social benefits (incl. pensions) above forecast
-    "interestOvershoot": 3.8,
-    "benefitsGrowthPct": 6.8,   # net social benefits vs April-September 2025
+    "label": "April to October 2026",
+    "months": 7,
+    "borrowing": 111.3,
+    "obrProfile": 108.0,
+    "benefitsOvershoot": 2.6,   # net social benefits (incl. pensions) above forecast
+    "interestOvershoot": 5.7,
+    "benefitsGrowthPct": 6.6,   # net social benefits vs April-October 2025
 }
 
 FIRST_FORECAST_YEAR = 2026  # 2026-27 onwards is OBR forecast in the Sept 2026 databank
