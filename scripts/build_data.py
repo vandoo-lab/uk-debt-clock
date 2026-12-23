@@ -38,20 +38,20 @@ SOURCES = {
         "url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf",
     },
     "obr_databank": {
-        "name": "OBR — Public finances databank, September 2026 (March 2026 EFO forecast)",
+        "name": "OBR — Public finances databank, November 2026 (October 2026 EFO forecast)",
         "url": "https://obr.uk/data/",
-        "file": "https://obr.uk/download/public-finances-databank-september-2026/",
+        "file": "https://obr.uk/download/public-finances-databank-november-2026/",
     },
     "obr_efo": {
-        "name": "OBR — Economic and fiscal outlook, March 2026",
-        "url": "https://obr.uk/efo/economic-and-fiscal-outlook-march-2026/",
-        "published": "2026-03-03",
+        "name": "OBR — Economic and fiscal outlook, October 2026",
+        "url": "https://obr.uk/efo/economic-and-fiscal-outlook-october-2026/",
+        "published": "2026-10-28",
     },
     "dwp_bec": {
-        "name": "DWP — Benefit expenditure and caseload tables 2026 (Spring Forecast 2026)",
+        "name": "DWP — Benefit expenditure and caseload tables 2026 (Autumn Budget 2026)",
         "url": "https://www.gov.uk/government/publications/benefit-expenditure-and-caseload-tables-2026",
-        "file": "https://assets.publishing.service.gov.uk/media/69dcdc8c6b695d635c34dcc4/outturn-and-forecast-tables-spring-forecast-2026.xlsx",
-        "published": "2026-04-14",
+        "file": "https://assets.publishing.service.gov.uk/media/6b00617707e86cba56db9779/Benefit-Expenditure-and-Caseloads-Tables-Autumn-2026..xlsx",
+        "published": "2026-11-24",
     },
     "hmt_pesa": {
         "name": "HM Treasury — Public Expenditure Statistical Analyses (PESA) 2026, Table 5.2",
@@ -87,18 +87,20 @@ PESA_2025_26 = {
     "Culture and sport": 15_053,               # 8. Recreation, culture and religion
 }
 
-# ONS Public sector finances, September 2026: financial year to date vs OBR March 2026 profile, £bn
+# ONS Public sector finances, November 2026: financial year to date vs OBR October 2026 profile, £bn.
+# The bulletin gives no benefits or interest gap against the new forecast, so those two are carried over
+# from the October bulletin (measured against the March 2026 forecast).
 YTD_VS_OBR = {
-    "label": "April to October 2026",
-    "months": 7,
-    "borrowing": 111.3,
-    "obrProfile": 108.0,
+    "label": "April to November 2026",
+    "months": 8,
+    "borrowing": 117.1,
+    "obrProfile": 125.6,
     "benefitsOvershoot": 2.6,   # net social benefits (incl. pensions) above forecast
     "interestOvershoot": 5.7,
-    "benefitsGrowthPct": 6.6,   # net social benefits vs April-October 2025
+    "benefitsGrowthPct": 6.6,   # net social benefits vs April-November 2025
 }
 
-FIRST_FORECAST_YEAR = 2026  # 2026-27 onwards is OBR forecast in the Sept 2026 databank
+FIRST_FORECAST_YEAR = 2026  # 2026-27 onwards is OBR forecast in the Nov 2026 databank
 
 
 def fetch(url, name):
@@ -124,7 +126,7 @@ def fy(y):
 
 
 def obr_databank():
-    path = fetch(SOURCES["obr_databank"]["file"], "obr_public_finances_databank_sep2026.xlsx")
+    path = fetch(SOURCES["obr_databank"]["file"], "obr_public_finances_databank_nov2026.xlsx")
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
 
     def sheet(name):
@@ -172,7 +174,7 @@ def obr_databank():
 
 
 def dwp_tables():
-    path = fetch(SOURCES["dwp_bec"]["file"], "dwp_outturn_and_forecast_spring_2026.xlsx")
+    path = fetch(SOURCES["dwp_bec"]["file"], "dwp_outturn_and_forecast_autumn_2026.xlsx")
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
 
     def blocks(name):
@@ -211,8 +213,8 @@ def dwp_tables():
     m = 1 / 1000  # £m -> £bn
     welfare_total = first("UK welfare ", "Total (consistent with OBR")
     welfare_real = first("UK welfare ", "Total (consistent with OBR", start="real terms")
-    groups = {g: first("Benefit summary table", g, start="consistent with current DWP coverage") for g in ("Pensioners", "Working age", "Children")}
-    groups_real = {g: first("Benefit summary table", g, start="real terms, 2026/27 prices") for g in ("Pensioners", "Working age", "Children")}
+    groups = {g: first("DWP Benefit Summary", g, start="consistent with current DWP coverage") for g in ("Pensioners", "Working age", "Children")}
+    groups_real = {g: first("DWP Benefit Summary", g, start="real terms, 2026/27 prices") for g in ("Pensioners", "Working age", "Children")}
 
     detail = {
         "State Pension": first("State Pension", "Total"),
